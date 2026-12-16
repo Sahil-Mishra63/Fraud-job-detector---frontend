@@ -1,0 +1,294 @@
+
+<div class="min-h-screen bg-[#F5F6F4] px-4 py-6 sm:px-6 md:ml-[260px] md:px-8 md:py-8">
+
+  <div class="mb-8">
+    <p class="mb-2 text-sm font-medium text-[#738488]">
+      JOB ANALYSIS
+    </p>
+
+    <h1 class="text-2xl font-semibold text-[#243A4B] sm:text-3xl">
+      Analyze a Job Posting
+    </h1>
+
+    <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
+      Enter the job details below to check for potential recruitment frauds
+    </p>
+  </div>
+
+  <div class="max-w-4xl rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7 md:p-8">
+
+    <form [formGroup]="analyzeJobForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-6 border-b border-slate-100 pb-5">
+        <h2 class="text-lg font-semibold text-[#243A4B]">
+          Job Information
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
+          Provide the basic information about the job opportunity.
+        </p>
+      </div>
+
+      <div class="mb-5">
+        <label for="jobTitle" class="mb-2 block text-sm font-semibold text-slate-700">
+          Job Title <span class="text-red-500">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="jobTitle"
+          formControlName="jobTitle"
+          placeholder="e.g. Software Developer"
+          class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+        />
+
+        @if (analyzeJobForm.get('jobTitle')?.touched && analyzeJobForm.get('jobTitle')?.invalid) {
+          <p class="mt-1.5 text-xs text-red-600">
+            Please enter the job title.
+          </p>
+        }
+      </div>
+
+      <div class="mb-5">
+        <label for="companyName" class="mb-2 block text-sm font-semibold text-slate-700">
+          Company Name <span class="text-red-500">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="companyName"
+          formControlName="companyName"
+          placeholder="Enter the company name"
+          class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+        />
+
+        @if (analyzeJobForm.get('companyName')?.touched && analyzeJobForm.get('companyName')?.invalid) {
+          <p class="mt-1.5 text-xs text-red-600">
+            Please enter the company name.
+          </p>
+        }
+      </div>
+
+      <div class="mb-6">
+        <label for="jobDescription" class="mb-2 block text-sm font-semibold text-slate-700">
+          Job Description <span class="text-red-500">*</span>
+        </label>
+
+        <textarea
+          id="jobDescription"
+          rows="7"
+          formControlName="jobDescription"
+          placeholder="Paste the complete job description here..."
+          class="w-full resize-y rounded-md border border-slate-300 bg-white px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+        ></textarea>
+
+        @if (analyzeJobForm.get('jobDescription')?.touched && analyzeJobForm.get('jobDescription')?.invalid) {
+          <p class="mt-1.5 text-xs text-red-600">
+            Please enter the job description.
+          </p>
+        }
+      </div>
+
+
+    <div class="mb-6 border-t border-slate-100 pt-6">
+
+        <div class="mb-6">
+            <h2 class="text-lg font-semibold text-[#243A4B]">
+            Additional Job Details
+            </h2>
+
+            <p class="mt-1 text-sm text-slate-500">
+            Add any additional information available in the job posting.
+            </p>
+        </div>
+
+        <div class="mb-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+            <div>
+            <label for="jobLocation" class="mb-2 block text-sm font-semibold text-slate-700">
+                Job Location
+            </label>
+
+            <input
+                type="text"
+                id="jobLocation"
+                formControlName="jobLocation"
+                placeholder="e.g. Bhubaneswar, India"
+                class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+            />
+            </div>
+
+            <div>
+            <label for="employmentType" class="mb-2 block text-sm font-semibold text-slate-700">
+                Employment Type
+            </label>
+
+            <select
+                id="employmentType"
+                formControlName="employmentType"
+                class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+            >
+                <option value="">Select employment type</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+                <option value="Temporary">Temporary</option>
+                <option value="Remote">Remote</option>
+            </select>
+            </div>
+
+        </div>
+
+        <div class="mb-5">
+            <label for="salaryRange" class="mb-2 block text-sm font-semibold text-slate-700">
+            Salary
+            </label>
+
+            <input
+            type="text"
+            id="salaryRange"
+            formControlName="salaryRange"
+            placeholder="e.g. ₹4–6 LPA "
+            class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+            />
+
+        </div>
+
+        <div class="mb-5">
+            <label for="requiredSkills" class="mb-2 block text-sm font-semibold text-slate-700">
+            Required Skills
+            </label>
+
+            <textarea
+            id="requiredSkills"
+            rows="3"
+            formControlName="requiredSkills"
+            placeholder="e.g. JavaScript, Angular, Node.js, Communication..."
+            class="w-full resize-y rounded-md border border-slate-300 bg-white px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+            ></textarea>
+        </div>
+
+        <div>
+            <label for="benefits" class="mb-2 block text-sm font-semibold text-slate-700">
+            Benefits Offered
+            </label>
+
+            <textarea
+            id="benefits"
+            rows="3"
+            formControlName="benefits"
+            placeholder="e.g. Health insurance, paid leave, flexible working hours..."
+            class="w-full resize-y rounded-md border border-slate-300 bg-white px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+            ></textarea>
+        </div>
+    </div>
+
+
+    <div class="mb-6 border-t border-slate-100 pt-6">
+
+    <div class="mb-6">
+        <h2 class="text-lg font-semibold text-[#243A4B]">
+        Company & Recruiter Information
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
+        Provide the available company and recruiter details for further verification.
+        </p>
+    </div>
+
+    <div class="mb-5">
+        <label for="companyWebsite" class="mb-2 block text-sm font-semibold text-slate-700">
+        Company Website
+        </label>
+
+        <input
+        type="url"
+        id="companyWebsite"
+        formControlName="companyWebsite"
+        placeholder="e.g. www.company.com"
+        class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+        />
+    </div>
+
+    <div class="mb-5">
+        <label for="recruiterEmail" class="mb-2 block text-sm font-semibold text-slate-700">
+        Recruiter Email
+        </label>
+
+        <input
+        type="email"
+        id="recruiterEmail"
+        formControlName="recruiterEmail"
+        placeholder="e.g. recruiter@company.com"
+        class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+        />
+
+        @if (analyzeJobForm.get('recruiterEmail')?.touched && analyzeJobForm.get('recruiterEmail')?.hasError('email')) {
+        <p class="mt-1.5 text-xs text-red-600">
+            Please enter a valid email address.
+        </p>
+        }
+    </div>
+
+    <div>
+        <label for="applicationInstructions" class="mb-2 block text-sm font-semibold text-slate-700">
+        Application Instructions
+        </label>
+
+        <textarea
+        id="applicationInstructions"
+        rows="4"
+        formControlName="applicationInstructions"
+        placeholder="Describe how applicants are asked to apply... Are they asking you to pay ?"
+        class="w-full resize-y rounded-md border border-slate-300 bg-white px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-[#738488] focus:ring-2 focus:ring-[#738488]/15"
+        ></textarea>
+    </div>
+
+    </div>
+
+
+      <div class="flex flex-col reverse gap-3 sm:flex-row sm:items-center sm-justify-end">
+        <button
+          type="button"
+          (click)="analyzeJobForm.reset()"
+          class="w-full rounded-md border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 sm:w-auto"
+        >
+          Clear Form
+        </button>
+
+        <button
+            type="submit"
+            [disabled]="isLoading"
+            class="w-full rounded-md bg-[#243A4B] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#304d62] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            >
+            @if (isLoading) {
+                Processing...
+            } @else {
+                Analyze Job
+            }
+        </button>
+      </div>
+
+    </form>
+
+    @if (successMessage) {
+    <div class="mt-5 rounded-md border border-green-200 bg-green-50 p-4">
+        <p class="text-sm font-medium text-green-800">
+        {{ successMessage }}
+        </p>
+    </div>
+    }
+
+    @if (errorMessage) {
+    <div class="mt-5 rounded-md border border-red-200 bg-red-50 p-4">
+        <p class="text-sm font-medium text-red-700">
+        {{ errorMessage }}
+        </p>
+    </div>
+    }
+
+
+  </div>
+
+</div>

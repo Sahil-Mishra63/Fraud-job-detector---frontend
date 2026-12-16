@@ -1,14 +1,23 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-job-seeker-dashboard',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, NgClass, CommonModule],
   templateUrl: './job-seeker-dashboard.component.html',
   styleUrl: './job-seeker-dashboard.component.scss'
 })
 export class JobSeekerDashboardComponent {
 
+  isSidebarOpen = false;
+
+  toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+  closeSidebar(){
+    this.isSidebarOpen = false;
+  }
 }
