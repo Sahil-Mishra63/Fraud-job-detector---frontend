@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { JobAnalysisRequest, JobAnalysisService, JobAnalysisResponse } from '../../core/services/job-analysis.service';
 import { CommonModule } from '@angular/common';
+import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-analyze-job',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule, NavbarComponent],
   templateUrl: './analyze-job.component.html',
   styleUrl: './analyze-job.component.scss'
 })
@@ -18,7 +20,7 @@ export class AnalyzeJobComponent {
 
   analysisResponse: JobAnalysisResponse | null = null;
   
-  constructor(private fb: FormBuilder, private JobAnalysisService: JobAnalysisService){}
+  constructor(private fb: FormBuilder, private JobAnalysisService: JobAnalysisService, private router: Router){}
 
   analyzeJobForm = this.fb.group({
     jobTitle: ['', Validators.required],
@@ -54,6 +56,11 @@ export class AnalyzeJobComponent {
         this.isLoading = false;
         this.successMessage = response.message;
         this.analysisResponse = response;
+        this.router.navigate(['/analysis-result'], {
+          state: {
+            jobData: response.data
+          }
+        })
 
         console.log('Backend response ', response);
       },

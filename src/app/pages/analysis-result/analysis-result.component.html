@@ -1,0 +1,256 @@
+
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#F5F6F4] px-4 pb-8 pt-16 sm:px-6 md:ml-[260px] md:px-8 md:py-8">
+
+  <div class="mx-auto max-w-6xl">
+
+    <div class="mb-8">
+      <a
+        routerLink="/analyze"
+        class="mb-4 inline-block text-sm font-medium text-[#738488] hover:text-[#243A4B]"
+      >
+         Back to Analyze Job
+      </a>
+
+      <h1 class="text-2xl font-semibold text-[#243A4B] sm:text-3xl">
+        Analysis Report
+      </h1>
+
+      <p class="mt-2 text-sm text-slate-500">
+        Review the submitted job posting
+      </p>
+    </div>
+
+    <div class="mb-6 rounded-lg border border-[#D8DEDF] bg-white p-5 sm:p-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+        <div>
+          <p class="text-sm font-medium text-slate-500">
+            Overall Risk Assessment
+          </p>
+
+          <h2 class="mt-2 text-2xl font-semibold text-[#243A4B]">
+            ML Integration Not done yet
+          </h2>
+
+          <p class="mt-2 text-sm text-slate-500">
+            The submitted job details have been received.
+            Fraud analysis will be available once the prediction service and the ml integration is completed.
+          </p>
+        </div>
+
+        <div class="rounded-md border border-[#D8DEDF] bg-[#F5F6F4] px-5 py-3 text-center">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
+            Risk Score
+          </p>
+          <p class="mt-1 text-3xl font-semibold text-[#738488]">
+            --
+          </p>
+          <p class="text-xs text-slate-500">Not available</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+      <div class="rounded-lg border border-[#D8DEDF] bg-white p-5">
+        <p class="text-sm font-medium text-slate-500">
+          Classification
+        </p>
+        <h3 class="mt-3 text-xl font-semibold text-[#243A4B]">
+          Pending
+        </h3>
+        <p class="mt-1 text-sm text-slate-500">
+          Waiting for the ML prediction.
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-[#D8DEDF] bg-white p-5">
+        <p class="text-sm font-medium text-slate-500">
+          Fraud Probability
+        </p>
+        <h3 class="mt-3 text-xl font-semibold text-[#243A4B]">
+          --
+        </h3>
+        <p class="mt-1 text-sm text-slate-500">
+          No prediction available yet.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mb-6 rounded-lg border border-[#D8DEDF] bg-white p-5 sm:p-6">
+
+      <h2 class="text-lg font-semibold text-[#243A4B]">
+        Suspicious Indicators
+      </h2>
+
+      <p class="mt-2 text-sm text-slate-500">
+        Potential warning signs identified in the job posting will appear here.
+      </p>
+
+      <div class="mt-5 rounded-md bg-[#F5F6F4] p-4">
+        <p class="text-sm text-slate-500">
+          No indicators have been generated yet.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="rounded-lg border border-[#D8DEDF] bg-white p-5 sm:p-6">
+
+      <div class="mb-5 border-b border-slate-100 pb-4">
+        <h2 class="text-lg font-semibold text-[#243A4B]">
+          Submitted Job Details
+        </h2>
+        <p class="mt-1 text-sm text-slate-500">
+          Information provided for this analysis.
+        </p>
+      </div>
+
+      @if (jobData) {
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Job Title
+            </p>
+            <p class="mt-2 text-sm font-medium text-[#243A4B]">
+              {{ jobData.jobTitle || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Company Name
+            </p>
+            <p class="mt-2 text-sm font-medium text-[#243A4B]">
+              {{ jobData.companyName || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Location
+            </p>
+            <p class="mt-2 text-sm text-slate-700">
+              {{ jobData.jobLocation || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Employment Type
+            </p>
+            <p class="mt-2 text-sm text-slate-700">
+              {{ jobData.employmentType || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Salary Range
+            </p>
+            <p class="mt-2 text-sm text-slate-700">
+              {{ jobData.salaryRange || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Required Skills
+            </p>
+            <p class="mt-2 text-sm text-slate-700">
+              {{ jobData.requiredSkills || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Benefits
+            </p>
+            <p class="mt-2 text-sm text-slate-700">
+              {{ jobData.benefits || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Company Website
+            </p>
+            <p class="mt-2 break-all text-sm text-slate-700">
+              {{ jobData.companyWebsite || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Recruiter Email
+            </p>
+            <p class="mt-2 break-all text-sm text-slate-700">
+              {{ jobData.recruiterEmail || 'Not provided' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Application Instructions
+            </p>
+            <p class="mt-2 text-sm text-slate-700">
+              {{ jobData.applicationInstructions || 'Not provided' }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="mt-6 border-t border-slate-100 pt-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Job Description
+          </p>
+          <p class="mt-3 whitespace-pre-line text-sm leading-7 text-slate-700">
+            {{ jobData.jobDescription }}
+          </p>
+        </div>
+
+      } @else {
+
+        <div class="rounded-md bg-[#F5F6F4] p-5">
+          <p class="text-sm text-slate-600">
+            No job details were found. Please submit a job posting from the Analyze Job page.
+          </p>
+
+          <a
+            routerLink="/analyze"
+            class="mt-3 inline-block text-sm font-semibold text-[#243A4B] underline"
+          >
+            Go to Analyze Job
+          </a>
+        </div>
+
+      }
+
+    </div>
+
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
+
+      <a
+        routerLink="/dashboard"
+        class="rounded-md border border-[#738488] px-5 py-3 text-center text-sm font-medium text-[#243A4B] transition hover:bg-white"
+      >
+        Back to Dashboard
+      </a>
+
+      <a
+        routerLink="/analyze"
+        class="rounded-md bg-[#243A4B] px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-[#304C60]"
+      >
+        Analyze Another Job
+      </a>
+
+    </div>
+
+  </div>
+</div>
