@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -10,6 +12,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
+
+  constructor(private authService: AuthService, private router: Router){}
 
   isSidebarOpen = false;
   isHamburger = true;
@@ -23,5 +27,11 @@ export class NavbarComponent {
   closeSidebar(){
     this.isSidebarOpen = false;
     this.isHamburger = true;
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.closeSidebar();
+    this.router.navigate(['/login']);
   }
 }

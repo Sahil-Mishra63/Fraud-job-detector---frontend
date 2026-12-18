@@ -6,6 +6,9 @@ import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
+
 export const routes: Routes = [
     {
         path: '',
@@ -14,11 +17,15 @@ export const routes: Routes = [
     },
     {
         path: 'dashboard',
-        component: JobSeekerDashboardComponent
+        component: JobSeekerDashboardComponent,
+        canActivate: [authGuard, roleGuard],
+        data: {roles: ['JOB_SEEKER']}
     },
     {
         path: 'analyze',
-        component: AnalyzeJobComponent
+        component: AnalyzeJobComponent,
+        canActivate: [authGuard, roleGuard],
+        data: {roles: ['JOB_SEEKER']}
     },
     {
         path: 'analysis-result',
@@ -34,7 +41,9 @@ export const routes: Routes = [
     },
     {
         path: 'admin/dashboard',
-        component: AdminDashboardComponent
+        component: AdminDashboardComponent,
+        canActivate: [authGuard, roleGuard],
+        data: {roles: ['ADMIN']}
     },
     {
         path: '**',
