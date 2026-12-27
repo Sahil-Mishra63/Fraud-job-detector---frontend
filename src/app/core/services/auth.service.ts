@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -36,7 +37,7 @@ export interface LoginRequest {
 })
 export class AuthService {
 
-  private readonly apiUrl = 'http://localhost:5000/api/auth';
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
   private readonly tokenKey = 'safejob_token';
   private readonly userKey = 'safejob_user';
 

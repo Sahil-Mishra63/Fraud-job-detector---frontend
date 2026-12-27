@@ -1,3 +1,5 @@
+import { environment } from '../../../environments/environment';
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -29,7 +31,6 @@ export interface JobAnalysisRequest {
   has_questions?: string | null;
 }
 
-
 export interface SalaryAnalysis {
   salary_provided: boolean;
   advertised_monthly_salary_inr: number | null;
@@ -46,6 +47,7 @@ export interface SalaryAnalysis {
   salary_status: string;
   salary_warning: boolean;
 }
+
 export interface JobTextAnalysis {
   prediction: number;
   label: string;
@@ -68,22 +70,32 @@ export interface MLAnalysis {
   disclaimer: string;
 }
 
+export interface JobAnalysisData {
+  id: string;
+  jobDetails: JobAnalysisRequest;
+  analysis: MLAnalysis;
+  createdAt?: string;
+}
+
 export interface JobAnalysisResponse {
   success: boolean;
   message: string;
-  data:{ jobDetails: JobAnalysisRequest; analysis: MLAnalysis };
+  data: JobAnalysisData;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class JobAnalysisService {
-  private apiUrl = 'http://localhost:5000/api/job-analysis';
+  private readonly apiUrl = `${environment.apiUrl}/job-analysis`;
 
   constructor(private http: HttpClient) {}
 
-  analyzeJob(jobData: JobAnalysisRequest): Observable<JobAnalysisResponse>{
+  analyzeJob(jobData: JobAnalysisRequest): Observable<JobAnalysisResponse> {
     return this.http.post<JobAnalysisResponse>(this.apiUrl, jobData);
   }
 
+  getAnalysisById(id: string): Observable<JobAnalysisResponse> {
+    return this.http.get<JobAnalysisResponse>(`${this.apiUrl}/${id}`);
+  }
 }

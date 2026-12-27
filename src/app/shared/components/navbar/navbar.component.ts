@@ -18,6 +18,47 @@ export class NavbarComponent {
   isSidebarOpen = false;
   isHamburger = true;
 
+  get currentUser() {
+    return this.authService.getCurrentUser();
+  }
+
+  get userName(): string {
+    return this.currentUser?.name || 'Job Seeker';
+  }
+
+  get userInitials(): string {
+    const name = this.userName.trim();
+
+    if (!name) {
+      return 'U';
+    }
+
+    const words = name.split(/\s+/);
+
+    if (words.length === 1) {
+      return words[0].charAt(0).toUpperCase();
+    }
+
+    return (
+      words[0].charAt(0) +
+      words[words.length - 1].charAt(0)
+    ).toUpperCase();
+  }
+
+  get userRole(): string {
+    const role = this.currentUser?.role;
+
+    if (role === 'ADMIN') {
+      return 'Administrator';
+    }
+
+    if (role === 'JOB_SEEKER') {
+      return 'Job Seeker';
+    }
+
+    return 'User';
+  }
+
   toggleSidebar() {
     this.isSidebarOpen = !this.isSidebarOpen;
     this.isHamburger = !this.isHamburger;

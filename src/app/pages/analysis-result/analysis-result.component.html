@@ -1,7 +1,7 @@
 
 <app-navbar></app-navbar>
 
-<div class="min-h-screen bg-[#F5F6F4] px-4 pb-8 pt-16 sm:px-6 md:ml-[260px] md:px-8 md:py-8">
+<div class="min-h-screen bg-[#F5F6F4] px-4 pb-8 pt-20 sm:px-6 md:ml-[260px] md:px-8 md:pt-24 md:pb-10">
 
   <div class="mx-auto max-w-6xl">
 
@@ -246,7 +246,7 @@
                 </p>
 
                 <p class="mt-2 text-sm text-slate-600">
-                    {{ salary.salary_status?.replace(/_/g, ' ') || 'No status available' }}
+                    {{ salaryStatus }}
                 </p>
 
                 @if (salary.salary_warning) {
@@ -262,7 +262,7 @@
                 <p class="mt-2 text-xs text-slate-500">
                     Experience band: {{ salary.experience_band || 'Not available' }}
                     <span class="mx-1">|</span>
-                    Benchmark samples: {{ salary.benchmark_sample_count ?? 'N/A' }}
+                    Benchmark samples: {{ salary.benchmark_sample_count }}
                 </p>
 
                 <p class="mt-1 text-xs text-slate-500">

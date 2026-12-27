@@ -1,1 +1,222 @@
-<p>admin-dashboard works!</p>
+
+<div class="admin-page">
+
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Dashboard Overview</h1>
+      <p class="header-description">
+        Monitor users, job analysis activity and recruitment risk across SAFE JOB.
+      </p>
+    </div>
+
+    <button class="refresh-button" (click)="loadDashboard(); loadUsers(currentPage)">
+      Refresh Data
+    </button>
+  </header>
+
+  @if (loading) {
+    <div class="state-card">
+      Loading dashboard information...
+    </div>
+  } @else if (errorMessage) {
+    <div class="state-card error-state">
+      <h3>Unable to load dashboard</h3>
+      <p>{{ errorMessage }}</p>
+      <button class="primary-button" (click)="loadDashboard()">
+        Try Again
+      </button>
+    </div>
+  } @else {
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <p>Registered Users</p>
+        <h2>{{ stats.totalUsers }}</h2>
+        <span>Active and inactive job seeker accounts</span>
+      </article>
+
+      <article class="stat-card">
+        <p>Total Analyses</p>
+        <h2>{{ stats.totalAnalyses }}</h2>
+        <span>Job postings submitted for screening</span>
+      </article>
+
+      <article class="stat-card">
+        <p>Potentially Fraudulent</p>
+        <h2>{{ stats.potentiallyFraudulent }}</h2>
+        <span>Classified as potentially fraudulent</span>
+      </article>
+
+      <article class="stat-card">
+        <p>Likely Genuine</p>
+        <h2>{{ stats.genuinePostings }}</h2>
+        <span>Classified as likely genuine</span>
+      </article>
+
+      <article class="stat-card">
+        <p>High Risk Reports</p>
+        <h2>{{ stats.highRiskAnalyses }}</h2>
+        <span>Require closer attention</span>
+      </article>
+
+      <article class="stat-card">
+        <p>Recruitment Fee Warnings</p>
+        <h2>{{ stats.feeWarnings }}</h2>
+        <span>Reports indicating a requested fee</span>
+      </article>
+
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <h2>Recent Job Analyses</h2>
+          <p>Latest submissions from job seekers.</p>
+        </div>
+
+        <a routerLink="/admin/analysis-history" class="text-link">
+          View all analyses
+        </a>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Submitted By</th>
+              <th>Location</th>
+              <th>Classification</th>
+              <th>Risk Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of recentAnalyses; track item._id) {
+              <tr>
+                <td class="job-title">
+                  {{ item.jobDetails.title || 'Untitled job' }}
+                </td>
+
+                <td>
+                  <div>{{ item.user?.name || 'Unknown user' }}</div>
+                  <small>{{ item.user?.email || '—' }}</small>
+                </td>
+
+                <td>{{ item.jobDetails.location || '—' }}</td>
+
+                <td>
+                  {{ item.analysis.job_text_analysis?.label || 'Unavailable' }}
+                </td>
+
+                <td>
+                  <span class="risk-badge"
+                    [ngClass]="getRiskClass(item.analysis.overall_status)">
+                    {{ item.analysis.overall_status || 'Unavailable' }}
+                  </span>
+                </td>
+
+                <td>{{ item.createdAt | date:'dd MMM yyyy' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty-cell">
+                  No job analyses have been submitted yet.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <section class="content-section users-section">
+    <div class="section-heading">
+      <div>
+        <h2>User Management</h2>
+        <p>Manage registered job seeker accounts.</p>
+      </div>
+
+      <span class="total-count">{{ totalUsers }} users</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email Address</th>
+            <th>Joined On</th>
+            <th>Account Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @if (usersLoading) {
+            <tr>
+              <td colspan="5" class="empty-cell">Loading users...</td>
+            </tr>
+          } @else {
+            @for (user of users; track user._id) {
+              <tr>
+                <td class="job-title">{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.createdAt | date:'dd MMM yyyy' }}</td>
+                <td>
+                  <span class="account-badge"
+                    [class.active]="user.isActive"
+                    [class.inactive]="!user.isActive">
+                    {{ user.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    class="status-button"
+                    [class.activate]="!user.isActive"
+                    [disabled]="updatingUserId === user._id"
+                    (click)="toggleUserStatus(user)">
+                    {{
+                      updatingUserId === user._id
+                        ? 'Updating...'
+                        : user.isActive ? 'Deactivate' : 'Activate'
+                    }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-cell">
+                  No registered users found.
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+      <div>
+        <button
+          (click)="changePage(-1)"
+          [disabled]="currentPage === 1 || usersLoading">
+          Previous
+        </button>
+
+        <button
+          (click)="changePage(1)"
+          [disabled]="currentPage === totalPages || usersLoading">
+          Next
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div>

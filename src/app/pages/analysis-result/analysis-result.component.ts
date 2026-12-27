@@ -1,9 +1,9 @@
 
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 
-import {JobAnalysisResponse} from '../../core/services/job-analysis.service';
+import {JobAnalysisResponse, JobAnalysisService} from '../../core/services/job-analysis.service';
 
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 
@@ -18,12 +18,54 @@ export class AnalysisResultComponent implements OnInit {
 
   resultData: JobAnalysisResponse['data'] | null = null;
 
-  ngOnInit(): void {
-    const stateData = history.state?.jobData;
+  isLoading = true;
+  errorMessage = '';
 
-    if (stateData?.jobDetails && stateData?.analysis) {
-      this.resultData = stateData;
+  constructor(
+    private route: ActivatedRoute,
+    private jobAnalysisService: JobAnalysisService
+  ) {}
+
+  ngOnInit(): void {
+    const analysisId = this.route.snapshot.paramMap.get('id');
+
+    if (!analysisId) {
+      this.isLoading = false;
+      this.errorMessage = 'Invalid analysis report. Please try again.';
+      return;
     }
+
+    this.loadAnalysis(analysisId);
+  }
+
+  loadAnalysis(id: string): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.jobAnalysisService.getAnalysisById(id).subscribe({
+
+      next: (response) => {
+        this.isLoading = false;
+
+        if (response.success && response.data) {
+          this.resultData = response.data;
+        } else {
+          this.errorMessage = 'Unable to load the analysis report.';
+        }
+      },
+
+      error: (error) => {
+        this.isLoading = false;
+        this.resultData = null;
+
+        this.errorMessage =
+          error.error?.message ||
+          'Unable to retrieve this analysis report. Please try again.';
+        
+        console.error('Analysis report loading error:', error);
+      }
+
+    });
   }
 
   get riskScore(): number {
@@ -65,4 +107,13 @@ export class AnalysisResultComponent implements OnInit {
     return this.resultData?.analysis?.salary_analysis;
   }
 
+  get salaryStatus(): string {
+    const status = this.salaryAnalysis?.salary_status;
+
+    if (!status) {
+      return 'No status available';
+    }
+
+    return status.replace(/_/g, ' ');
+  }
 }

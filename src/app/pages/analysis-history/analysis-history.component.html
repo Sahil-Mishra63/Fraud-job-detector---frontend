@@ -1,0 +1,308 @@
+
+<app-navbar></app-navbar>
+<div class="min-h-screen bg-[#F5F6F4] px-4 pb-10 pt-20 sm:px-6 md:ml-[260px] md:px-8 md:pt-8 lg:px-10">
+
+  <div class="mx-auto max-w-6xl">
+
+  
+    <header class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+      <div>
+        <p class="text-[11px] font-bold tracking-[1.6px] text-[#738488]">
+          JOB SEEKER
+        </p>
+
+        <h1 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Analysis History
+        </h1>
+
+        <p class="mt-2 text-sm text-[#839095]">
+          View and manage your previously analyzed job postings.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="loadAnalyses(currentPage)"
+        [disabled]="loading"
+        class="w-fit rounded-md border border-[#243A4B] bg-[#243A4B] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#385365] disabled:opacity-50">
+        Refresh History
+      </button>
+    </header>
+
+    <section class="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+      <div class="rounded-lg border border-[#E1E6E5] bg-white p-5">
+        <p class="text-xs font-medium text-[#738488]">
+          Total Analyses
+        </p>
+
+        <h2 class="mt-2 text-3xl font-semibold">
+          {{ totalRecords }}
+        </h2>
+
+        <p class="mt-1 text-xs text-[#899497]">
+          Job postings analyzed by you
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-[#E1E6E5] bg-white p-5">
+        <p class="text-xs font-medium text-[#738488]">
+          Current Page
+        </p>
+
+        <h2 class="mt-2 text-3xl font-semibold">
+          {{ currentPage }} / {{ totalPages }}
+        </h2>
+
+        <p class="mt-1 text-xs text-[#899497]">
+          Analysis history navigation
+        </p>
+      </div>
+
+    </section>
+
+    <section class="overflow-hidden rounded-lg border border-[#E1E6E5] bg-white">
+
+      <div class="flex flex-col gap-2 border-b border-[#E8ECEB] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+
+        <div>
+          <h2 class="text-lg font-semibold">
+            Your Analysis Reports
+          </h2>
+
+          <p class="mt-1 text-xs text-[#839095]">
+            Your most recently analyzed jobs appear first.
+          </p>
+        </div>
+
+        <span class="w-fit rounded-md bg-[#F1F4F3] px-3 py-2 text-xs font-medium text-[#53666E]">
+          {{ totalRecords }} Records
+        </span>
+
+      </div>
+
+      @if (loading) {
+
+        <div class="flex min-h-52 items-center justify-center">
+          <p class="text-sm text-[#738488]">
+            Loading your analysis history...
+          </p>
+        </div>
+
+      } @else if (errorMessage) {
+
+        <div class="flex min-h-52 flex-col items-center justify-center gap-4 px-5 text-center">
+
+          <p class="text-sm text-[#A3443B]">
+            {{ errorMessage }}
+          </p>
+
+          <button
+            type="button"
+            (click)="loadAnalyses(currentPage)"
+            class="rounded-md bg-[#243A4B] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#385365]">
+            Try Again
+          </button>
+
+        </div>
+
+      } @else {
+
+        <div class="w-full overflow-x-auto">
+
+          <table class="w-full min-w-[850px] border-collapse text-left">
+
+            <thead class="bg-[#F5F7F6]">
+
+              <tr class="border-b border-[#E3E8E7]">
+
+                <th class="px-5 py-4 text-[11px] font-bold text-[#53666E]">
+                  JOB DETAILS
+                </th>
+
+                <th class="px-5 py-4 text-[11px] font-bold text-[#53666E]">
+                  CLASSIFICATION
+                </th>
+
+                <th class="px-5 py-4 text-[11px] font-bold text-[#53666E]">
+                  RISK SCORE
+                </th>
+
+                <th class="px-5 py-4 text-[11px] font-bold text-[#53666E]">
+                  RISK STATUS
+                </th>
+
+                <th class="px-5 py-4 text-[11px] font-bold text-[#53666E]">
+                  DATE
+                </th>
+
+                <th class="px-5 py-4 text-[11px] font-bold text-[#53666E]">
+                  ACTION
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (item of analyses; track item._id) {
+
+                <tr class="border-b border-[#EDF0EF] transition hover:bg-[#FAFBFA]">
+
+              
+                  <td class="px-5 py-4">
+
+                    <p class="text-xs font-semibold text-[#243A4B]">
+                      {{ item.jobDetails.title || 'Untitled Job' }}
+                    </p>
+
+                    <p class="mt-1 text-[11px] text-[#899497]">
+                      {{ item.jobDetails.location || 'Location unavailable' }}
+                    </p>
+
+                  </td>
+
+                  <td class="px-5 py-4">
+
+                    <span
+                      class="inline-block whitespace-nowrap rounded px-2.5 py-1.5 text-[10px] font-semibold"
+                      [ngClass]="getClassificationClass(item.analysis.job_text_analysis.label)">
+
+                      {{
+                        item.analysis.job_text_analysis.label === 'FRAUDULENT'
+                          ? 'Potentially Fraudulent'
+                          : item.analysis.job_text_analysis.label === 'LIKELY_GENUINE'
+                            ? 'Likely Genuine'
+                            : 'Unavailable'
+                      }}
+
+                    </span>
+
+                  </td>
+
+                  
+                  <td class="px-5 py-4">
+
+                    <span class="text-sm font-semibold text-[#243A4B]">
+                      {{ item.analysis.overall_risk_score }}
+                    </span>
+
+                    @if (item.analysis.overall_risk_score !== undefined) {
+                      <span class="text-[10px] text-[#899497]">
+                        / 100
+                      </span>
+                    }
+
+                  </td>
+
+                  <td class="px-5 py-4">
+
+                    <span
+                      class="inline-block whitespace-nowrap rounded px-2.5 py-1.5 text-[10px] font-semibold"
+                      [ngClass]="getRiskClass(item.analysis.overall_status)">
+
+                      {{ item.analysis.overall_status || 'Unavailable' }}
+
+                    </span>
+
+                  </td>
+
+           
+                  <td class="whitespace-nowrap px-5 py-4 text-xs text-[#687A80]">
+
+                    {{ item.createdAt | date:'dd MMM yyyy' }}
+
+                  </td>
+
+                  <td class="px-5 py-4">
+
+                    <a
+                      [routerLink]="['/analysis-result', item._id]"
+                      class="inline-block whitespace-nowrap rounded border border-[#D6DFDF] px-3 py-2 text-[11px] font-semibold text-[#405968] transition hover:bg-[#F1F4F3]">
+
+                      View Report
+
+                    </a>
+
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+
+                  <td colspan="6" class="px-5 py-14 text-center">
+
+                    <h3 class="text-sm font-semibold text-[#243A4B]">
+                      No analysis history found
+                    </h3>
+
+                    <p class="mt-2 text-xs text-[#899497]">
+                      Your analyzed job postings will appear here.
+                    </p>
+
+                    <a
+                      routerLink="/analyze"
+                      class="mt-5 inline-block rounded-md bg-[#243A4B] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#385365]">
+
+                      Analyze a Job
+
+                    </a>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="flex flex-col gap-4 border-t border-[#E8ECEB] px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+
+          <p class="text-xs text-[#738488]">
+            Showing {{ analyses.length }} of {{ totalRecords }} reports
+          </p>
+
+          <div class="flex items-center gap-3">
+
+            <button
+              type="button"
+              (click)="changePage(-1)"
+              [disabled]="currentPage === 1 || loading"
+              class="rounded border border-[#DCE3E2] px-3 py-2 text-xs font-medium text-[#405968] transition hover:bg-[#F1F4F3] disabled:cursor-not-allowed disabled:opacity-40">
+
+              Previous
+
+            </button>
+
+            <span class="text-xs font-medium text-[#53666E]">
+              {{ currentPage }} / {{ totalPages }}
+            </span>
+
+            <button
+              type="button"
+              (click)="changePage(1)"
+              [disabled]="currentPage === totalPages || loading"
+              class="rounded border border-[#DCE3E2] px-3 py-2 text-xs font-medium text-[#405968] transition hover:bg-[#F1F4F3] disabled:cursor-not-allowed disabled:opacity-40">
+
+              Next
+
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </section>
+
+  </div>
+
+</div>
