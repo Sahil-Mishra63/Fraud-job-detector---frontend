@@ -1,3 +1,4 @@
+
 import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
@@ -67,8 +68,19 @@ export class AuthService {
     );
   }
 
+  // Google Sign-In
+  loginWithGoogleCode(code: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(
+      `${this.apiUrl}/exchange`,
+      { code }
+    ).pipe(
+      tap(response => this.saveSession(response))
+    );
+  }
+
   private saveSession(response: AuthResponse): void {
     sessionStorage.setItem(this.tokenKey, response.token);
+
     sessionStorage.setItem(
       this.userKey,
       JSON.stringify(response.user)

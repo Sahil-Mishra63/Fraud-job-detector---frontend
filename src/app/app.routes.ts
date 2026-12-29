@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 import { JobSeekerDashboardComponent } from './pages/job-seeker-dashboard/job-seeker-dashboard.component';
 import { AnalyzeJobComponent } from './pages/analyze-job/analyze-job.component';
@@ -7,6 +8,7 @@ import { RegisterComponent } from './pages/register/register.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 import { AnalysisHistoryComponent } from './pages/analysis-history/analysis-history.component';
 import { AdminAnalysisHistoryComponent } from './pages/admin-analysis-history/admin-analysis-history.component';
+import { GoogleAuthCallbackComponent } from './pages/google-auth-callback/google-auth-callback.component';
 
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
@@ -36,6 +38,10 @@ export const routes: Routes = [
     {
         path: 'login',
         component: LoginComponent
+    },
+    {
+        path: 'auth/callback',
+        component: GoogleAuthCallbackComponent
     },
     {
         path: 'register',
