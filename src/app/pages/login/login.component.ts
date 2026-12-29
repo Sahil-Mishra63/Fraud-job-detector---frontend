@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,8 @@ import { AuthService } from '../../core/services/auth.service';
   templateUrl: './login.component.html'
 })
 export class LoginComponent {
+
+  environment = environment;
 
   email = '';
   password = '';
